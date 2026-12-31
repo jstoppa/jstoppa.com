@@ -1,0 +1,140 @@
+baseURL: 'https://jstoppa.com'
+title: Juan Stoppa
+theme: ['PaperMod']
+enableInlineShortcodes: true
+googleAnalytics: G-R93JSQH2R9
+enableRobotsTXT: true
+locale: en-gb
+
+params:
+    env: production
+    description: "Notes on software, fintech and AI by Juan Stoppa: LLMs, MCP servers and how AI fits into real projects."
+    images: ["og-image.png"]
+    author: Juan Stoppa
+    title: Juan Stoppa
+    ShowReadingTime: true
+    defaultTheme: auto
+    ShowShareButtons: true
+    ShowCodeCopyButtons: true
+    ShowPostNavLinks: true
+    ShowFullTextinRSS: true
+    schema:
+        publisherType: Person
+    profileMode:
+        enabled: false
+        title: PaperMod
+        imageUrl: '#'
+        imageTitle: my image
+        buttons:
+            - name: Archives
+              url: archives
+            - name: Tags
+              url: tags
+
+    homeInfoParams:
+        Title: "Notes on software, fintech and AI"
+        Content: I'm Juan, I've spent most of my career in software and fintech, I'm currently spending most of my time exploring AI. I write here about things I'm exploring - LLMs, MCP servers, how AI fits into real projects, mostly for myself, but hopefully useful to others too.
+
+    socialIcons:
+        - name: twitter
+          url: 'https://twitter.com/juanstoppa'
+        - name: linkedin
+          url: 'https://uk.linkedin.com/in/jstoppa'
+        - name: github
+          url: 'https://github.com/jstoppa'
+    social:
+        twitter: juanstoppa
+    llms:
+        about: Juan Stoppa is a software engineer based in the UK who has spent most of his career in software and fintech and now writes hands-on notes on AI. The posts cover LLM APIs, Model Context Protocol (MCP) servers, AI agents and AI-assisted coding, with working code and screenshots.
+        projects:
+            - name: Chongqing in 3D
+              url: chongqing/
+              description: A three.js tour of Chongqing, China, in 90 seconds, with a history tour from the Ming wall to today's skyline.
+            - name: Grok Bot
+              url: grokbot/
+              description: An interactive three.js bot face whose eyes follow your cursor. It gets confused, sad, then bored when you leave, and laughs when tickled with clicks.
+            - name: JSON Form Online
+              url: jsonforms/
+              description: Paste a JSON Schema, a UI schema and data, and the form renders live, with tabs, rules and desktop, iPad and mobile layouts.
+            - name: One-shot prompt Tetris
+              url: tetris/
+              description: A Tetris game built by prompting Firebase Studio, with no code written by hand.
+    fuseOpts:
+        isCaseSensitive: false
+        shouldSort: true
+        location: 0
+        distance: 1000
+        threshold: 0.4
+        minMatchCharLength: 0
+        keys: ['title', 'permalink', 'summary', 'content']
+
+menu:
+    main:
+        - name: Search
+          url: search/
+          weight: 10
+        - name: Archives
+          url: /archives/
+          weight: 5
+        - name: Projects
+          url: /projects/
+          weight: 6
+        - name: Tags
+          url: /tags/
+          weight: 10
+
+taxonomies:
+    tag: tags
+
+sitemap:
+    changefreq: weekly
+    filename: sitemap.xml
+
+privacy:
+    vimeo:
+        disabled: false
+        simple: true
+
+    x:
+        disabled: false
+        enableDNT: true
+
+    instagram:
+        disabled: false
+        simple: true
+
+    youtube:
+        disabled: false
+        privacyEnhanced: true
+
+services:
+    instagram:
+        disableInlineCSS: true
+    twitter:
+        disableInlineCSS: true
+
+outputFormats:
+    llms:
+        mediaType: text/plain
+        baseName: llms
+        isPlainText: true
+        notAlternative: true
+    llmsfull:
+        mediaType: text/plain
+        baseName: llms-full
+        isPlainText: true
+        notAlternative: true
+
+outputs:
+    home:
+        - HTML
+        - RSS
+        - JSON
+        - llms
+        - llmsfull
+    page:
+        - HTML
+        - MARKDOWN
+
+pagination:
+  pagerSize: 8

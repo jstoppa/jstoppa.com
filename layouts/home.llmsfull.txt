@@ -1,0 +1,11 @@
+# {{ site.Title }}: all posts
+
+> {{ site.Params.description }}
+
+Index with one link per post: {{ "llms.txt" | absURL }}
+{{ range where site.RegularPages "Section" "posts" }}
+
+---
+
+{{ partial "llms-post.md" . }}
+{{- end }}

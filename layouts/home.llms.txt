@@ -1,0 +1,31 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ site.Params.llms.about }}
+
+Each post below links to a plain Markdown copy. The HTML version is at the same address without `index.md`. All posts in one file: {{ "llms-full.txt" | absURL }}
+
+## Posts
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ else }}{{ $.Permalink }}{{ end }}): {{ .Description }} ({{ .Date.Format "2006-01-02" }})
+{{- end }}
+
+## Projects
+{{ range site.Params.llms.projects }}
+- [{{ .name }}]({{ .url | absURL }}): {{ .description }}
+{{- end }}
+
+## Author
+
+- Name: {{ site.Params.author }}
+{{- range site.Params.socialIcons }}
+- {{ .name | title }}: {{ .url }}
+{{- end }}
+
+## Optional
+
+- [Archive of all posts]({{ "archives/" | absURL }})
+- [Posts by tag]({{ "tags/" | absURL }})
+- [RSS feed, full text]({{ "index.xml" | absURL }})
+- [Sitemap]({{ "sitemap.xml" | absURL }})
